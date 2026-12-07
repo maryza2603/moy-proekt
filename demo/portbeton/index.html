@@ -138,11 +138,15 @@ button{font-family:inherit}
 /* desktop centering */
 @media(min-width:900px){
   .hero{padding-top:36px}
-  .topbar,.headline,.subline,.chat-card,.demo-note{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
-  .headline{max-width:640px;font-size:56px}
-  .manager-wrap{max-width:560px;margin-left:auto;margin-right:auto;width:100%}
-  .section>*{max-width:1080px;margin-left:auto;margin-right:auto}
-  .grid{max-width:1080px}
+  .topbar{max-width:1180px;margin-left:auto;margin-right:auto}
+  .hero-cols{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;max-width:1180px;margin:44px auto 0;align-items:end}
+  .headline{max-width:none;font-size:clamp(40px,4.6vw,58px)}
+  .subline{max-width:48ch}
+  .chat-card{margin-top:24px}
+  .manager-wrap{margin-top:0;max-width:none}
+  .manager-photo{width:min(100%,430px)}
+  .section>*{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid{max-width:1180px}
 }
 
 /* manager photo */
@@ -258,6 +262,8 @@ button{font-family:inherit}
       <span class="demo-badge">Демо-прототип</span>
     </div>
 
+    <div class="hero-cols">
+    <div class="hero-left">
     <h1 class="headline">БЕТОН ПОД ВАШУ ЗАДАЧУ — ЗА МИНУТУ</h1>
     <p class="subline">Анна — менеджер «ПортБетон». Подберёт марку, посчитает стоимость с доставкой и оформит заявку прямо в диалоге. Круглосуточно, без ожидания на линии.</p>
 
@@ -290,10 +296,13 @@ button{font-family:inherit}
     </div>
 
     <p class="demo-note"><b>Это демо.</b> Диалог имитирует ИИ-менеджера; в рабочей версии отвечает нейросеть, обученная на прайсе компании.</p>
-
-    <div class="manager-wrap">
-      <img class="manager-photo" src="./manager.jpg" alt="Анна — ИИ-менеджер ПортБетон">
-      <div class="manager-fade"></div>
+    </div>
+    <div class="hero-right">
+      <div class="manager-wrap">
+        <img class="manager-photo" src="./manager.jpg" alt="Анна — ИИ-менеджер ПортБетон">
+        <div class="manager-fade"></div>
+      </div>
+    </div>
     </div>
   </section>
 
