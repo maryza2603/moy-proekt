@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ПортБетон — ИИ-менеджер (демо, вариант 2)</title>
+<meta name="description" content="Демо-прототип сайта с ИИ-менеджером для бетонной компании">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue: oklch(0.36 0.02 60);
+  --blue-deep: oklch(0.28 0.02 60);
+  --blue-soft: oklch(0.48 0.04 60);
+  --ink: oklch(0.97 0.005 60);
+  --ink-dim: oklch(0.80 0.02 60);
+  --red: oklch(0.67 0.16 55);
+  --red-hot: oklch(0.71 0.17 55);
+  --card: oklch(0.98 0.004 60);
+  --text-dark: oklch(0.24 0.02 60);
+  --text-mute: oklch(0.46 0.02 60);
+  --line: oklch(0.88 0.01 60);
+  --radius: 16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Golos Text",ui-sans-serif,system-ui,sans-serif;
+  background:var(--blue);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+
+/* ---------- Hero (chat-first) ---------- */
+.hero{
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  position:relative;
+  padding:18px 20px 0;
+  background:
+    radial-gradient(120% 60% at 80% -10%, oklch(0.52 0.03 60 / 0.9), transparent 60%),
+    var(--blue);
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:"Unbounded",sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo em{font-style:normal;color:oklch(0.76 0.15 55)}
+.demo-badge{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  border:1.5px solid oklch(0.85 0.05 60 / .8);border-radius:999px;
+  padding:6px 12px;color:var(--ink);
+}
+.headline{
+  font-family:"Unbounded",sans-serif;
+  font-weight:900;
+  font-size:clamp(28px,8vw,52px);
+  line-height:1.12;
+  text-wrap:balance;
+  margin-top:26px;
+  max-width:18ch;
+}
+.subline{margin-top:14px;color:var(--ink-dim);font-size:15px;max-width:40ch;line-height:1.55}
+
+/* chat card */
+.chat-card{
+  margin-top:22px;
+  background:var(--card);
+  color:var(--text-dark);
+  border-radius:22px;
+  padding:16px 14px 14px;
+  box-shadow:0 24px 60px -18px oklch(0.25 0.10 60 / .55);
+  position:relative;z-index:3;
+}
+.chat-head{display:flex;align-items:center;gap:10px;padding:0 4px 12px}
+.chat-ava{
+  width:38px;height:38px;border-radius:50%;flex:none;
+  background:linear-gradient(140deg,var(--blue-soft),var(--blue-deep));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
+  overflow:hidden;
+}
+.chat-ava img{width:100%;height:100%;object-fit:cover}
+.chat-title{font-weight:700;font-size:14px;line-height:1.25}
+.chat-status{font-size:12px;color:#3aa655;display:flex;align-items:center;gap:6px}
+.chat-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#3aa655}
+.chat-log{
+  display:flex;flex-direction:column;gap:8px;
+  min-height:120px;max-height:260px;overflow-y:auto;
+  padding:6px 2px;scroll-behavior:smooth;
+}
+.msg{
+  max-width:82%;
+  padding:10px 13px;border-radius:16px;
+  font-size:14.5px;line-height:1.45;
+  animation:msg-in .28s ease-out both;
+  white-space:pre-line;
+}
+@keyframes msg-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.msg--bot{align-self:flex-start;background:oklch(0.95 0.012 60);border-bottom-left-radius:6px}
+.msg--user{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.msg--bot b{font-weight:700}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:12px 14px;background:oklch(0.95 0.012 60);border-radius:16px;border-bottom-left-radius:6px}
+.typing i{width:6px;height:6px;border-radius:50%;background:oklch(0.65 0.03 60);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 2px 0}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--text-dark);
+  font-size:13px;font-weight:500;padding:12px 14px;border-radius:999px;
+  min-height:44px;
+  transition:transform .2s ease-out,background .2s,border-color .2s;
+}
+.chip:hover{background:oklch(0.96 0.01 60);border-color:oklch(0.80 0.04 60);transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chat-input-row{display:flex;gap:8px;padding-top:10px}
+.chat-input{
+  flex:1;border:1.5px solid var(--line);border-radius:999px;
+  padding:12px 16px;font-size:15px;font-family:inherit;color:var(--text-dark);
+  background:#fff;min-width:0;
+}
+.chat-input::placeholder{color:var(--text-mute)}
+.send-btn{
+  width:48px;height:48px;flex:none;border:none;border-radius:50%;
+  background:var(--red);display:grid;place-items:center;
+  transition:transform .2s ease-out,background .2s;
+}
+.send-btn:hover{background:var(--blue-deep);transform:translateY(-1px)}
+.send-btn:active{transform:scale(.94)}
+.send-btn svg{width:20px;height:20px;stroke:#fff}
+
+.demo-note{margin-top:14px;text-align:center;font-size:12px;color:oklch(0.85 0.04 60);position:relative;z-index:4;background:oklch(0.45 0.20 60 / .30);border-radius:12px;padding:8px 12px;max-width:640px;margin-left:auto;margin-right:auto}
+.demo-note b{color:var(--ink)}
+
+/* desktop centering */
+@media(min-width:900px){
+  .hero{padding-top:36px}
+  .topbar{max-width:1180px;margin-left:auto;margin-right:auto}
+  .hero-cols{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;max-width:1180px;margin:44px auto 0;align-items:end}
+  .headline{max-width:none;font-size:clamp(40px,4.6vw,58px)}
+  .subline{max-width:48ch}
+  .chat-card{margin-top:24px}
+  .manager-wrap{margin-top:0;max-width:none}
+  .manager-photo{width:min(100%,430px)}
+  .section>*{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid{max-width:1180px}
+}
+
+/* manager photo */
+.manager-wrap{position:relative;margin-top:-56px;z-index:1;pointer-events:none}
+.manager-photo{
+  width:min(88%,372px);margin:0 auto;position:relative;z-index:2;
+  -webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 45%,#000 52%,transparent 76%);
+  mask-image:radial-gradient(ellipse 78% 72% at 50% 45%,#000 52%,transparent 76%);
+  filter:drop-shadow(0 18px 40px oklch(0.25 0.12 60 / .5));
+  animation:rise .7s ease-out both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.manager-fade{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:3;
+  background:linear-gradient(to bottom,transparent,var(--blue) 75%)}
+
+/* CTA banner */
+.cta-banner{
+  background:var(--red);
+  padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  text-align:center;
+}
+.cta-banner p{font-weight:600;font-size:16px;line-height:1.45;max-width:44ch;margin:0 auto}
+.cta-btn{
+  margin-top:14px;display:inline-block;border:none;
+  background:#fff;color:var(--red);
+  font-weight:700;font-size:15px;
+  padding:14px 28px;border-radius:999px;
+  transition:transform .2s ease-out,box-shadow .2s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px oklch(0.35 0.12 55 / .6)}
+.cta-btn:active{transform:scale(.97)}
+
+/* ---------- Sections ---------- */
+.section{background:var(--card);color:var(--text-dark);padding:44px 20px}
+.section:nth-of-type(even){background:oklch(0.97 0.005 60)}
+.section-title{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(20px,5.4vw,28px);line-height:1.2;text-wrap:balance}
+.section-sub{margin-top:10px;color:var(--text-mute);font-size:14.5px;max-width:52ch}
+.sync-note{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;font-weight:600;color:var(--blue);background:oklch(0.95 0.02 60);border-radius:999px;padding:7px 13px}
+.sync-note::before{content:"";width:8px;height:8px;border-radius:50%;background:#3aa655;flex:none}
+.grid{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:18px;background:#fff;
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .2s ease-out,box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px oklch(0.5 0.06 60 / .4)}
+.card-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.card-name{font-weight:700;font-size:17px}
+.card-desc{font-size:13.5px;color:var(--text-mute);line-height:1.5;flex:1}
+.card-price{font-weight:700;font-size:16px}
+.price-table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+.price-table th,.price-table td{padding:12px 10px;text-align:left;border-bottom:1.5px solid var(--line)}
+.price-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-mute)}
+.price-table td:last-child,.price-table th:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.delivery-list{list-style:none;margin-top:22px;display:grid;gap:12px}
+.delivery-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.delivery-list svg{flex:none;width:22px;height:22px;stroke:var(--blue);margin-top:1px}
+
+/* footer */
+.footer{background:var(--blue-deep);color:var(--ink-dim);padding:26px 20px calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.7}
+.footer b{color:var(--ink)}
+
+/* modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:oklch(0.20 0.03 60 / .6);
+  display:none;place-items:center;padding:20px;z-index:50;
+  backdrop-filter:blur(3px);
+}
+.modal-backdrop.open{display:grid}
+.modal{
+  background:#fff;color:var(--text-dark);border-radius:20px;
+  width:100%;max-width:400px;padding:24px 22px;
+  animation:rise .3s ease-out both;
+  position:relative;
+}
+.modal h3{font-size:19px;font-weight:700}
+.modal .m-sub{margin-top:8px;font-size:14px;color:var(--text-mute);line-height:1.5}
+.modal label{display:block;margin-top:16px;font-size:13px;font-weight:600}
+.modal input{
+  width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:15px;font-family:inherit;
+}
+.modal input:focus{border-color:var(--blue);outline:none}
+.m-error{margin-top:6px;font-size:12.5px;color:#d33;min-height:16px}
+.modal .cta-btn{width:100%;margin-top:14px;background:var(--red);color:#fff}
+.modal-close{
+  position:absolute;top:12px;right:12px;width:44px;height:44px;
+  border:none;background:oklch(0.95 0.01 60);border-radius:50%;
+  font-size:16px;line-height:1;color:var(--text-mute);
+}
+.success{display:none;text-align:center;padding:8px 0}
+.success .ok-ico{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 14px;
+  background:#e8f7ee;color:#2c9b57;display:grid;place-items:center;
+}
+.success .ok-ico svg{width:28px;height:28px;stroke:#2c9b57}
+.success h3{margin-top:0}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="topbar">
+      <div class="logo">ПОРТ<em>БЕТОН</em></div>
+      <span class="demo-badge">Демо · вариант 2</span>
+    </div>
+
+    <div class="hero-cols">
+    <div class="hero-left">
+    <h1 class="headline">БЕТОН ПОД ВАШУ ЗАДАЧУ — ЗА МИНУТУ</h1>
+    <p class="subline">Анна — менеджер «ПортБетон». Подберёт марку, посчитает стоимость с доставкой и оформит заявку прямо в диалоге. Круглосуточно, без ожидания на линии.</p>
+
+    <div class="chat-card">
+      <div class="chat-head">
+        <div class="chat-ava"><img src="./manager.jpg" alt="Анна — менеджер ПортБетон"></div>
+        <div>
+          <div class="chat-title">Анна — менеджер ПортБетон</div>
+          <div class="chat-status">на связи, отвечает сразу</div>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="msg msg--bot">Здравствуйте! Я Анна, менеджер «ПортБетон». Подберу бетон под Вашу задачу и посчитаю стоимость с доставкой. Что строим?</div>
+      </div>
+
+      <div class="chips" id="chips">
+        <button class="chip" data-q="Какой бетон нужен для фундамента дома?">Какой бетон для фундамента?</button>
+        <button class="chip" data-q="Сколько стоит доставка?">Сколько стоит доставка?</button>
+        <button class="chip" data-q="Есть ли скидка на первый заказ?">Есть ли скидка?</button>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input class="chat-input" id="chatInput" type="text" autocomplete="off"
+               placeholder="Спросите о бетоне, ценах, доставке…" aria-label="Сообщение менеджеру">
+        <button class="send-btn" type="submit" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <p class="demo-note"><b>Это демо.</b> Диалог имитирует ИИ-менеджера; в рабочей версии отвечает нейросеть, обученная на прайсе компании.</p>
+    </div>
+    <div class="hero-right">
+      <div class="manager-wrap">
+        <img class="manager-photo" src="./manager.jpg" alt="Анна — ИИ-менеджер ПортБетон">
+        <div class="manager-fade"></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <p>Получите бесплатную консультацию и скидку на первый заказ</p>
+    <button class="cta-btn" data-open-modal>Оставить заявку</button>
+  </div>
+
+  <!-- CATALOG -->
+  <section class="section" id="catalog">
+    <h2 class="section-title">Каталог</h2>
+    <p class="section-sub">Популярные марки в наличии. Бот на сайте подберёт точную марку под задачу и объём.</p>
+    <p class="sync-note">Цены и позиции подтягиваются из таблицы — в рабочей версии из вашей Google Таблицы (здесь демо-данные).</p>
+    <div class="grid" id="catalogGrid">
+      <div class="card">
+        <span class="card-tag">Фундаменты, стяжка</span>
+        <div class="card-name">Бетон М200 (В15)</div>
+        <p class="card-desc">Универсальный бетон для фундаментов небольших построек, отмосток и стяжек пола.</p>
+        <div class="card-price">от 4 200 ₽/м³</div>
+      </div>
+      <div class="card">
+        <span class="card-tag">Самый ходовой</span>
+        <div class="card-name">Бетон М300 (В22,5)</div>
+        <p class="card-desc">Для монолитных фундаментов, плит перекрытия, дорожек и ленточных фундаментов.</p>
+        <div class="card-price">от 4 700 ₽/м³</div>
+      </div>
+      <div class="card">
+        <span class="card-tag">Ответственные конструкции</span>
+        <div class="card-name">Бетон М350 (В25)</div>
+        <p class="card-desc">Для нагруженных конструкций, монолитных домов и фундаментов на сложных грунтах.</p>
+        <div class="card-price">от 5 100 ₽/м³</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section" id="prices">
+    <h2 class="section-title">Цены</h2>
+    <p class="section-sub">Актуальный прайс загружается в базу знаний менеджера — клиент узнаёт цену за секунды, без звонка.</p>
+    <table class="price-table">
+      <thead><tr><th>Марка</th><th>Применение</th><th>Цена</th></tr></thead>
+      <tbody id="priceRows">
+        <tr><td>М100 (В7,5)</td><td>Подготовка, подбетонка</td><td>от 3 900 ₽/м³</td></tr>
+        <tr><td>М200 (В15)</td><td>Стяжка, мелкие фундаменты</td><td>от 4 200 ₽/м³</td></tr>
+        <tr><td>М300 (В22,5)</td><td>Фундаменты, плиты</td><td>от 4 700 ₽/м³</td></tr>
+        <tr><td>М350 (В25)</td><td>Монолит, нагруженные узлы</td><td>от 5 100 ₽/м³</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="section" id="delivery">
+    <h2 class="section-title">Доставка</h2>
+    <p class="section-sub">Условия тоже знает менеджер — клиент получает расчёт доставки прямо в диалоге.</p>
+    <ul class="delivery-list">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span><b>От 3 часов</b> с момента подтверждения заявки — миксеры подаются в заявленное окно.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13V7H3zM16 10h4l1 3v4h-5z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+        <span><b>По городу и области</b> — точную стоимость менеджер считает по адресу в диалоге.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.8 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg>
+        <span><b>Насос под ключ</b> — бетононасос до 100 м по согласованию, подача точно в опалубку.</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <b>Демо-прототип первого экрана с ИИ-менеджером (вариант 2)</b><br>
+  Подготовлено для заказчика Engineering_ · исполнитель luminoso89 (Kwork)<br>
+  Рабочая версия: ответы нейросети по базе знаний компании, заявки — в amoCRM / Telegram
+</footer>
+
+<!-- LEAD MODAL -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <form id="leadForm" novalidate>
+      <h3 id="modalTitle">Оставить заявку</h3>
+      <p class="m-sub">Менеджер перезвонит в течение 15 минут и подтвердит расчёт.</p>
+      <label for="leadName">Ваше имя</label>
+      <input id="leadName" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+      <label for="leadPhone">Телефон</label>
+      <input id="leadPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+      <div class="m-error" id="leadError"></div>
+      <button class="cta-btn" type="submit">Получить расчёт</button>
+    </form>
+    <div class="success" id="leadSuccess">
+      <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h3>Заявка принята!</h3>
+      <p class="m-sub">В демо она никуда не отправляется. В рабочей версии сейчас создалась бы сделка в amoCRM и сообщение в Telegram менеджера.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
