@@ -1,0 +1,32 @@
+/* Нейрофотосессия - примеры одной модели в разных образах. */
+#neuro{scroll-margin-top:145px;background:var(--paper)}
+.neuro-head{display:grid;grid-template-columns:1fr 180px;gap:40px;align-items:center;margin-bottom:32px}
+.neuro-head .lead{max-width:720px}
+.neuro-source{margin:0}
+.neuro-source img{width:180px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+.neuro-source figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.neuro-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.neuro-gallery figure{margin:0;min-width:0}
+.neuro-gallery a{display:block;border-radius:var(--radius);overflow:hidden;background:var(--beige)}
+.neuro-gallery img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.neuro-gallery figcaption{margin-top:12px;font-weight:600;font-size:15px}
+.neuro-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:32px 0;list-style-position:inside;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.neuro-how li{font-size:15px;line-height:1.55}
+.neuro-how b{font-weight:700}
+.neuro-how span{display:block;color:var(--muted);margin-top:5px}
+.neuro-bottom{display:flex;justify-content:space-between;align-items:center;gap:28px}
+.neuro-bottom p{max-width:680px;color:var(--muted);font-size:15px}
+.neuro-bottom strong{display:block;color:var(--ink);margin-bottom:4px}
+.neuro-bottom .btn{flex:none;max-width:100%;text-align:center;justify-content:center}
+.neuro-service .mp-ex{margin-top:18px}
+.neuro-service .neuro-price{align-self:center;font-size:15px;color:var(--muted)}
+.neuro-service .neuro-price b{display:block;font:700 23px/1.3 "PT Serif",Georgia,serif;color:var(--ink);margin-bottom:8px}
+.neuro-dialog{border:0;border-radius:14px;padding:12px;background:var(--paper);color:var(--ink);max-width:min(94vw,1000px);max-height:94vh;margin:auto}
+.neuro-dialog::backdrop{background:rgba(0,0,0,.8)}
+.neuro-dialog img{max-height:78vh;max-width:100%;width:auto;margin:auto;object-fit:contain}
+.neuro-dialog form{text-align:right;margin-bottom:8px}
+.neuro-dialog button{font:600 15px Manrope,sans-serif;padding:9px 16px;border:1px solid var(--line);border-radius:24px;background:var(--paper);cursor:pointer;color:var(--ink)}
+.neuro-dialog p{padding:10px 4px 0;font-size:14px}
+#neuro a:focus-visible,.neuro-dialog button:focus-visible{outline:3px solid var(--terra);outline-offset:4px}
+@media(max-width:760px){#neuro .wrap{padding-right:76px}.neuro-head{grid-template-columns:1fr;gap:22px}.neuro-source{display:flex;align-items:center;gap:16px}.neuro-source img{width:96px;flex:none}.neuro-source figcaption{max-width:190px}.neuro-gallery{gap:12px}.neuro-gallery figcaption{font-size:13px}.neuro-how{grid-template-columns:1fr;gap:18px}.neuro-bottom{align-items:flex-start;flex-direction:column}.neuro-service .neuro-price{margin-top:20px;align-self:start}}
+@media(max-width:440px){.neuro-gallery{grid-template-columns:1fr}.neuro-gallery img{aspect-ratio:3/4}.neuro-gallery figure{max-width:100%}.neuro-gallery figcaption{font-size:15px}}
