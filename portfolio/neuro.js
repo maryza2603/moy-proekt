@@ -1,5 +1,5 @@
 (() => {
-  const gallery = document.querySelector('.neuro-gallery');
+  const gallery = document.querySelector('#neuro');
   const dialog = document.querySelector('#neuro-dialog');
   if (!gallery || !dialog || typeof dialog.showModal !== 'function') return;
   let trigger;
