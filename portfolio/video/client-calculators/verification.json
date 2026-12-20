@@ -1,0 +1,97 @@
+[
+  {
+    "site": "multi",
+    "label": "initial",
+    "price": "238 172 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "add 0",
+    "price": "301 547 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "add 1",
+    "price": "324 162 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "add 3",
+    "price": "361 849 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "add 4",
+    "price": "405 162 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "remove",
+    "price": "392 547 ₽"
+  },
+  {
+    "site": "multi",
+    "label": "station",
+    "price": "435 790 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "initial",
+    "price": "46 606 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "wardrobe",
+    "price": "78 286 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "width",
+    "price": "102 249 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "doors",
+    "price": "106 649 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "material",
+    "price": "115 740 ₽"
+  },
+  {
+    "site": "mur",
+    "label": "profile",
+    "price": "124 540 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "initial",
+    "price": "3 000 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "operation1",
+    "price": "3 100 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "operation2",
+    "price": "3 600 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "documents",
+    "price": "5 100 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "staff",
+    "price": "4 500 ₽"
+  },
+  {
+    "site": "buh",
+    "label": "tax",
+    "price": "4 500 ₽"
+  }
+]
