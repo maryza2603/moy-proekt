@@ -1,0 +1,6 @@
+interface:
+  display_name: "Соцсети Марии"
+  short_description: "Посты и картинки в стиле Марии для ВК, TG и Pinterest"
+  default_prompt: "Используй $mariya-socials: подготовь контент-план и картинки для моих соцсетей в моём стиле, затем покажи пакет перед размещением."
+policy:
+  allow_implicit_invocation: true

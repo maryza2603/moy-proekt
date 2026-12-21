@@ -1,0 +1,307 @@
+{
+  "vk": {
+    "group": "dizainsharacterom (owner_id -240381445)",
+    "scheduled": [
+      {
+        "date": "2026-12-21",
+        "slug": "sertifikat",
+        "post_id": 125,
+        "time": "10:00",
+        "asset": "posts/sertifikat-v2.png"
+      },
+      {
+        "date": "2026-12-22",
+        "slug": "data-zakaza",
+        "post_id": 126,
+        "time": "10:00",
+        "asset": "posts/data-zakaza-v2.png"
+      },
+      {
+        "date": "2026-12-23",
+        "slug": "posle-zayavki",
+        "post_id": 127,
+        "time": "10:00",
+        "asset": "posts/posle-zayavki-v2.png"
+      },
+      {
+        "date": "2026-12-24",
+        "slug": "kak-nayti-vhod",
+        "post_id": 128,
+        "time": "10:00",
+        "asset": "posts/kak-nayti-vhod-v2.png"
+      },
+      {
+        "date": "2026-12-25",
+        "slug": "dostavka-zimoy",
+        "post_id": 129,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2026-12-28",
+        "slug": "galereya-rabot",
+        "post_id": 130,
+        "time": "10:00",
+        "asset": "posts/galereya-rabot-v2.png"
+      },
+      {
+        "date": "2026-12-29",
+        "slug": "net-v-nalichii",
+        "post_id": 131,
+        "time": "10:00",
+        "asset": "posts/net-v-nalichii-v2.png"
+      },
+      {
+        "date": "2026-12-30",
+        "slug": "sostav-rascheta",
+        "post_id": 132,
+        "time": "10:00",
+        "asset": "posts/sostav-rascheta-v2.png"
+      },
+      {
+        "date": "2026-12-31",
+        "slug": "novyy-god",
+        "post_id": 133,
+        "time": "10:00",
+        "asset": "posts/novyy-god-v2.png"
+      },
+      {
+        "date": "2027-01-01",
+        "slug": "ideya-v-zametki",
+        "post_id": 134,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-04",
+        "slug": "test-zayavki",
+        "post_id": 135,
+        "time": "10:00",
+        "asset": "posts/test-zayavki-v2.png"
+      },
+      {
+        "date": "2027-01-05",
+        "slug": "zapasnoy-kontakt",
+        "post_id": 136,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-06",
+        "slug": "qr",
+        "post_id": 137,
+        "time": "10:00",
+        "asset": "posts/qr-v2.png"
+      },
+      {
+        "date": "2027-01-07",
+        "slug": "silka-ne-knopka",
+        "post_id": 138,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-08",
+        "slug": "masshtab-tovara",
+        "post_id": 139,
+        "time": "10:00",
+        "asset": "posts/masshtab-tovara-v2.png"
+      },
+      {
+        "date": "2027-01-11",
+        "slug": "faq",
+        "post_id": 140,
+        "time": "10:00",
+        "asset": "posts/faq-v2.png"
+      },
+      {
+        "date": "2027-01-12",
+        "slug": "404",
+        "post_id": 141,
+        "time": "10:00",
+        "asset": "posts/404-v2.png"
+      },
+      {
+        "date": "2027-01-13",
+        "slug": "sohranit-vybor",
+        "post_id": 142,
+        "time": "10:00",
+        "asset": "posts/sohranit-vybor-v2.png"
+      },
+      {
+        "date": "2027-01-14",
+        "slug": "oshibka-formy",
+        "post_id": 143,
+        "time": "10:00",
+        "asset": "posts/oshibka-formy-v2.png"
+      },
+      {
+        "date": "2027-01-15",
+        "slug": "mobilnaya-versiya",
+        "post_id": 144,
+        "time": "10:00",
+        "asset": "posts/mobilnaya-versiya-v2.png"
+      },
+      {
+        "date": "2027-01-18",
+        "slug": "rezervnaya-kopiya",
+        "post_id": 145,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-19",
+        "slug": "net-rezultatov",
+        "post_id": 146,
+        "time": "10:00",
+        "asset": "posts/net-rezultatov-v2.png"
+      },
+      {
+        "date": "2027-01-20",
+        "slug": "sravnenie-tovarov",
+        "post_id": 147,
+        "time": "10:00",
+        "asset": "posts/sravnenie-tovarov-v2.png"
+      },
+      {
+        "date": "2027-01-21",
+        "slug": "pravki",
+        "post_id": 148,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-22",
+        "slug": "pdf-telefon",
+        "post_id": 149,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-25",
+        "slug": "fevral-predzakaz",
+        "post_id": 150,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-26",
+        "slug": "aktualnost-praysa",
+        "post_id": 151,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-27",
+        "slug": "ne-tolko-cvet",
+        "post_id": 152,
+        "time": "10:00",
+        "asset": "posts/ne-tolko-cvet-v2.png"
+      },
+      {
+        "date": "2027-01-28",
+        "slug": "chasovoy-poyas",
+        "post_id": 153,
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-29",
+        "slug": "odin-marshrut",
+        "post_id": 154,
+        "time": "10:00",
+        "asset": null
+      }
+    ]
+  },
+  "telegram": {
+    "channel": "@dizainsharacterom",
+    "scheduled": [
+      {
+        "date": "2026-12-21",
+        "slug": "sertifikat",
+        "time": "09:59 (отображается; подтверждение было 10:00)",
+        "asset": "posts/sertifikat-v2.png"
+      },
+      {
+        "date": "2026-12-22",
+        "slug": "data-zakaza",
+        "time": "10:00 (в списке отображается 09:59)",
+        "asset": "posts/data-zakaza-v2.png"
+      },
+      {
+        "date": "2026-12-23",
+        "slug": "posle-zayavki",
+        "time": "10:00",
+        "asset": "posts/posle-zayavki-v2.png"
+      },
+      {
+        "date": "2026-12-24",
+        "slug": "kak-nayti-vhod",
+        "time": "10:00",
+        "asset": "posts/kak-nayti-vhod-v2.png"
+      },
+      {
+        "date": "2026-12-25",
+        "slug": "dostavka-zimoy",
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2026-12-28",
+        "slug": "galereya-rabot",
+        "time": "10:00",
+        "asset": "posts/galereya-rabot-v2.png"
+      },
+      {
+        "date": "2026-12-29",
+        "slug": "net-v-nalichii",
+        "time": "10:00",
+        "asset": "posts/net-v-nalichii-v2.png"
+      },
+      {
+        "date": "2026-12-30",
+        "slug": "sostav-rascheta",
+        "time": "10:00",
+        "asset": "posts/sostav-rascheta-v2.png"
+      },
+      {
+        "date": "2026-12-31",
+        "slug": "novyy-god",
+        "time": "10:00",
+        "asset": "posts/novyy-god-v2.png"
+      },
+      {
+        "date": "2027-01-01",
+        "slug": "ideya-v-zametki",
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-04",
+        "slug": "test-zayavki",
+        "time": "10:00",
+        "asset": "posts/test-zayavki-v2.png"
+      },
+      {
+        "date": "2027-01-05",
+        "slug": "zapasnoy-kontakt",
+        "time": "10:00",
+        "asset": null
+      },
+      {
+        "date": "2027-01-06",
+        "slug": "qr",
+        "time": "10:00",
+        "asset": "posts/qr-v2.png"
+      },
+      {
+        "date": "2027-01-07",
+        "slug": "silka-ne-knopka",
+        "time": "10:00",
+        "asset": null
+      }
+    ]
+  },
+  "notes": "VK подтверждается через API wall.get filter=postponed после каждого поста. Старые JPG не использовать, только *-v2.png. План: 30 постов, будни 21.12.2026-29.01.2027, 10:00."
+}
